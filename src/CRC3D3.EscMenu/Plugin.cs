@@ -37,11 +37,7 @@ public class Plugin : BaseUnityPlugin
         ManagerObjectCheck.Run(Log);
         _harmony = new Harmony(Guid);
 
-        Guard.Start(MenuController.Feature, () =>
-        {
-            ElevatorBlock.Init();
-            _harmony.PatchAll(typeof(MenuHooks));
-        }, [new OnFeatureOff(MenuController.ClosePanel)]);
+        Guard.Start(MenuController.Feature, static () => _harmony.PatchAll(typeof(MenuHooks)), [new OnFeatureOff(MenuController.ClosePanel)]);
 
         Log.LogInfo($"Hooks: {_harmony.GetPatchedMethods().Count()} game methods patched");
     }

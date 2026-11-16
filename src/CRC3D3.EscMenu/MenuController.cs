@@ -1,7 +1,6 @@
 using BepInEx.Bootstrap;
 using CRC.UI;
 using CRC3D3.EscMenu.Discovery;
-using CRC3D3.EscMenu.Game;
 using CRC3D3.EscMenu.Layout;
 using CRC3D3.EscMenu.View;
 using UnityEngine.EventSystems;
@@ -145,7 +144,7 @@ internal static class MenuController
             MainEntry entry = _plan.Main[slot];
             if (entry.Group != null)
             {
-                TogglePanel(entry.Group);
+                ShowPanel(entry.Group, true);
                 return;
             }
 
@@ -163,18 +162,12 @@ internal static class MenuController
         });
     }
 
-    /// <summary>Opens group panel; second click on open group closes it.</summary>
-    /// <param name="group">Group name.</param>
-    private static void TogglePanel(string group)
-    {
-        bool same = _panel.OpenGroup == group;
-        ClosePanel();
-        if (!same) ShowPanel(group, true);
-    }
-
-    /// <summary>Determines whether click can act: menu idle, no action pending, player not in elevator.</summary>
-    /// <remarks>Elevator check shows game's dialog.</remarks>
-    private static bool CanAct() => _menu != null && !_menu.m_inOperation && _pending == null && !ElevatorBlock.Blocks(_menu);
+    /// <summary>Determines whether click can act: menu idle, no action pending.</summary>
+    /// <remarks>
+    /// No elevator check: <c>ElevatorManager.OnTriggerEnter</c> turns off <c>GameManager.inputLayer</c>, which opens menu,
+    /// in same step that sets <c>InElevator</c>. Group row needs no close branch: open panel's blocker covers main list.
+    /// </remarks>
+    private static bool CanAct() => _menu != null && !_menu.m_inOperation && _pending == null;
 
     private static void RunRow(int rowIndex)
     {

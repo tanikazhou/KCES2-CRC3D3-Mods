@@ -4,7 +4,7 @@ using HarmonyLib;
 
 namespace CRC3D3.EscMenu.Game;
 
-/// <summary>Hooks on Esc menu open, close, close completion and game row click.</summary>
+/// <summary>Hooks on Esc menu open, close and close completion.</summary>
 internal static class MenuHooks
 {
     /// <remarks>Own catch with <see cref="KCES2.Fusebox.FeatureGuard.Fail"/>: a lambda that captures the menu allocates on each open.</remarks>
@@ -27,16 +27,6 @@ internal static class MenuHooks
     [HarmonyPostfix]
     [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Close))]
     private static void AfterClose()
-    {
-        if (Plugin.Guard.IsOff(MenuController.Feature)) return;
-
-        Plugin.Guard.Run(MenuController.Feature, MenuController.ClosePanel);
-    }
-
-    /// <remarks>Game row click: plugin panel closes first, so panels never stack.</remarks>
-    [HarmonyPrefix]
-    [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.UICallButton))]
-    private static void BeforeGameRow()
     {
         if (Plugin.Guard.IsOff(MenuController.Feature)) return;
 
