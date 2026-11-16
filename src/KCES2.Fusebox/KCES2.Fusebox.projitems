@@ -13,6 +13,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)KeyHint.cs" Condition="'$(FuseboxKeyHint)' == 'true'"/>
     <Compile Include="$(MSBuildThisFileDirectory)KeyInput.cs"/>
     <Compile Include="$(MSBuildThisFileDirectory)ManagerObjectCheck.cs"/>
+    <Compile Include="$(MSBuildThisFileDirectory)MenuRow.cs" Condition="'$(FuseboxMenuRow)' == 'true'"/>
     <Compile Include="$(MSBuildThisFileDirectory)SettingList.cs"/>
     <Compile Include="$(MSBuildThisFileDirectory)SettingList.KeyHint.cs" Condition="'$(FuseboxKeyHint)' == 'true'"/>
   </ItemGroup>

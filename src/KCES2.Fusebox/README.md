@@ -18,6 +18,7 @@ If you want to compile everything, you can add all files by importing the .proji
 Contract classes are opt-in. Set the property in your .csproj to compile them:
 
 - `FuseboxKeyHint`: `KeyHint.cs`, `SettingList.KeyHint.cs`
+- `FuseboxMenuRow`: `MenuRow.cs`
 
 ```xml
 <PropertyGroup>
