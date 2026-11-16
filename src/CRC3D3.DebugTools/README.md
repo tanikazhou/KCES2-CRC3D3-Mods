@@ -9,5 +9,6 @@ Debug tools for CRC3D3.
   the overlay is hidden.
 - Shows the field event points in range in the overlay: event id, start type, the game's last availability check, script
   file and label, whether the script file exists, prompt, time and character conditions.
+- Adds "Next time slot" and "End the day" rows to the Esc menu. Each row closes the menu, then moves the game clock.
 
 Toggleable in Plugin settings (ConfigManager).

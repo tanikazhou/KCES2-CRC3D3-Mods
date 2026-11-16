@@ -1,5 +1,6 @@
 using BepInEx;
 using BepInEx.Logging;
+using CRC3D3.DebugTools.Menu;
 using CRC3D3.DebugTools.Overlay;
 using HarmonyLib;
 using KCES2.Fusebox;
@@ -52,6 +53,12 @@ public class Plugin : BaseUnityPlugin
         {
             EventInfo.Bind(settings);
             _harmony.PatchAll(typeof(EventInfo.Hooks));
+        });
+
+        Guard.Start(ClockMenu.Feature, () =>
+        {
+            ClockMenu.Bind(settings);
+            _harmony.PatchAll(typeof(ClockMenu.Hooks));
         });
 
         Log.LogInfo($"Hooks: {_harmony.GetPatchedMethods().Count()} game methods patched");
