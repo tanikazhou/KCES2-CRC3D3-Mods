@@ -24,7 +24,9 @@ internal static class MenuController
     private static bool _discovered;
     private static MainMenuManager _menu;
     private static MainRows _main;
+    private static GroupPanel _panel;
     private static MenuPlan _plan;
+    private static IReadOnlyList<int> _panelRows = [];
     private static Action _pending;
     private static FoundRow _pendingRow;
 
@@ -37,7 +39,9 @@ internal static class MenuController
         _menu = menu;
         if (_main == null || !_main.IsFor(menu))
         {
+            ClosePanel();
             _main = MainRows.Create(menu, ClickMain);
+            _panel = GroupPanel.Create(_main, ClickPanel, static () => Plugin.Guard.Run(Feature, ClosePanel));
             Plugin.Log.LogInfo($"Esc menu: rows attached to menu object {menu.GetInstanceID()}, room for {_main.Fit} rows");
         }
 
@@ -57,6 +61,11 @@ internal static class MenuController
     /// <summary>Closes group panel if one is open.</summary>
     public static void ClosePanel()
     {
+        if (_panel?.OpenGroup == null) return;
+
+        Plugin.Log.LogInfo($"Esc menu: panel \"{_panel.OpenGroup}\" closed");
+        _panel.Close();
+        _panelRows = [];
     }
 
     /// <summary>Runs row of group panel.</summary>
@@ -99,6 +108,29 @@ internal static class MenuController
         _plan = MenuPlan.Build(_states);
         int hidden = _main.Show(_plan.Main);
         if (hidden > 0) Plugin.Log.LogWarning($"Esc menu: {hidden} rows do not fit on screen, not shown");
+        if (_panel?.OpenGroup != null) ShowPanel(_panel.OpenGroup, false);
+    }
+
+    /// <summary>Opens group panel, or shows its rows again; closes it when group has no shown row.</summary>
+    private static void ShowPanel(string group, bool open)
+    {
+        _panelRows = _plan.GroupRows(group);
+        int slot = -1;
+        for (int i = 0; i < _plan.Main.Count && slot < 0; i++)
+        {
+            if (_plan.Main[i].Group == group) slot = i;
+        }
+
+        if (_panelRows.Count == 0 || slot < 0)
+        {
+            ClosePanel();
+            return;
+        }
+
+        string[] labels = [.. _panelRows.Select(static i => _states[i].Label)];
+        int hidden = open ? _panel.Open(group, labels, _main.Slot(slot)) : _panel.Show(labels, _main.Slot(slot));
+        if (open) Plugin.Log.LogInfo($"Esc menu: panel \"{group}\" open, {labels.Length} rows");
+        if (hidden > 0) Plugin.Log.LogWarning($"Esc menu: {hidden} rows of \"{group}\" do not fit on screen, not shown");
     }
 
     private static void ClickMain(int slot)
@@ -112,7 +144,7 @@ internal static class MenuController
             MainEntry entry = _plan.Main[slot];
             if (entry.Group != null)
             {
-                TogglePanel(entry.Group, slot);
+                TogglePanel(entry.Group);
                 return;
             }
 
@@ -120,11 +152,23 @@ internal static class MenuController
         });
     }
 
-    /// <summary>Opens or closes group panel.</summary>
-    /// <param name="group">Group name.</param>
-    /// <param name="slot">Index of group entry in main list.</param>
-    private static void TogglePanel(string group, int slot)
+    private static void ClickPanel(int slot)
     {
+        Plugin.Guard.Run(Feature, () =>
+        {
+            EventSystem events = EventSystem.current;
+            if (events != null) events.SetSelectedGameObject(null);
+            if (slot < _panelRows.Count) RunInPanel(_panelRows[slot]);
+        });
+    }
+
+    /// <summary>Opens group panel; second click on open group closes it.</summary>
+    /// <param name="group">Group name.</param>
+    private static void TogglePanel(string group)
+    {
+        bool same = _panel.OpenGroup == group;
+        ClosePanel();
+        if (!same) ShowPanel(group, true);
     }
 
     /// <summary>Determines whether click can act: menu idle, no action pending, player not in elevator.</summary>

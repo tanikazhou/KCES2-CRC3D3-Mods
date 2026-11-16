@@ -21,12 +21,13 @@ internal sealed class MainRows
     /// <summary>Name of game row that rows are cloned from and placed after.</summary>
     public const string TemplateName = "Belongings";
 
+    /// <summary>Path of game's lit mark of character status row, under row list.</summary>
+    public const string LitPath = "Status/Select";
+
     private readonly MainMenuManager _menu;
     private readonly Transform _list;
-    private readonly Transform _template;
     private readonly RectTransform _bottom;
     private readonly float _bottomBaseY;
-    private readonly float _cell;
     private readonly Action<int> _onClick;
     private readonly List<GameObject> _slots = [];
 
@@ -35,12 +36,36 @@ internal sealed class MainRows
         _menu = menu;
         _onClick = onClick;
         _list = Find(menu.transform, ListPath);
-        _template = Find(_list, TemplateName);
+        Template = Find(_list, TemplateName);
         _bottom = (RectTransform)Find(menu.transform, BottomPath);
         _bottomBaseY = _bottom.anchoredPosition.y;
-        _cell = _list.GetComponent<UnityEngine.UI.GridLayoutGroup>().cellSize.y;
-        Fit = FitBelow(_bottom, _cell);
+        Cell = _list.GetComponent<UnityEngine.UI.GridLayoutGroup>().cellSize.y;
+        Fit = FitBelow(_bottom, Cell);
+        foreach (Transform child in _list)
+        {
+            if (child.gameObject.activeSelf) GameRows++;
+        }
+
+        LitTemplate = _list.Find(LitPath);
     }
+
+    /// <summary>Gets row cell height.</summary>
+    public float Cell { get; }
+
+    /// <summary>Gets count of game rows shown in list, counted before plugin rows exist.</summary>
+    public int GameRows { get; }
+
+    /// <summary>Gets bottom cap y position of frame without any row.</summary>
+    public float EmptyBottomY => _bottomBaseY + (Cell * GameRows);
+
+    /// <summary>Gets main frame (<c>ButtonList</c>).</summary>
+    public Transform Frame => _list.parent;
+
+    /// <summary>Gets game row that rows are cloned from.</summary>
+    public Transform Template { get; }
+
+    /// <summary>Gets game's lit mark of row with open panel, or <see langword="null"/> if game has none.</summary>
+    public Transform LitTemplate { get; }
 
     /// <summary>Gets count of rows that fit between bottom cap and bottom screen edge.</summary>
     public int Fit { get; }
@@ -78,8 +103,8 @@ internal sealed class MainRows
         while (_slots.Count < shown)
         {
             int slot = _slots.Count;
-            GameObject row = RowCloner.Clone(_template, _list, "EscMenuRow" + slot, () => _onClick(slot));
-            row.transform.SetSiblingIndex(_template.GetSiblingIndex() + 1 + slot);
+            GameObject row = RowCloner.Clone(Template, _list, "EscMenuRow" + slot, () => _onClick(slot));
+            row.transform.SetSiblingIndex(Template.GetSiblingIndex() + 1 + slot);
             _slots.Add(row);
         }
 
@@ -91,7 +116,7 @@ internal sealed class MainRows
         }
 
         Vector2 pos = _bottom.anchoredPosition;
-        _bottom.anchoredPosition = new Vector2(pos.x, FrameMath.BottomY(_bottomBaseY, _cell, shown));
+        _bottom.anchoredPosition = new Vector2(pos.x, FrameMath.BottomY(_bottomBaseY, Cell, shown));
         return entries.Count - shown;
     }
 
