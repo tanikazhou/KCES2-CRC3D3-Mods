@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../src/CRC3D3.CustomScripts/Index/*.cs" Link="Tested/Index/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
