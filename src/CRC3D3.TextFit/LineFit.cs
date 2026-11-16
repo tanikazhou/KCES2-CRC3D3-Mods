@@ -26,25 +26,54 @@ internal static class LineFit
     /// <summary>Fits text to line limit.</summary>
     /// <param name="text">Filled box text.</param>
     /// <param name="maxLines">Line count of box at prefab size.</param>
+    /// <param name="minSize">Smallest font size, pt; 0 = prefab <see cref="TMP_Text.fontSizeMin"/>.</param>
     /// <returns><see langword="true"/> if text fits; otherwise, <see langword="false"/> (size stays smallest, text overflows as before).</returns>
-    internal static bool Fit(TMP_Text text, int maxLines)
+    internal static bool Fit(TMP_Text text, int maxLines, float minSize = 0f)
     {
         float baseSize = BaseSize(text);
         text.fontSize = baseSize;
+        float width = text.rectTransform.rect.width;
+        return FitTo(text, text.GetPreferredValues(Probe(maxLines), width, 0f).y, minSize);
+    }
+
+    /// <summary>Fits text to height of its rect.</summary>
+    /// <param name="text">Filled box text.</param>
+    /// <param name="minSize">Smallest font size, pt; 0 = prefab <see cref="TMP_Text.fontSizeMin"/>.</param>
+    /// <returns><see langword="true"/> if text fits; otherwise, <see langword="false"/> (size stays smallest).</returns>
+    /// <remarks>For boxes whose rect is the visible area, e.g. overflow mode Truncate.</remarks>
+    internal static bool FitHeight(TMP_Text text, float minSize = 0f)
+    {
+        text.fontSize = BaseSize(text);
+        return FitTo(text, text.rectTransform.rect.height, minSize);
+    }
+
+    /// <summary>Sets prefab font size again, if plugin changed it.</summary>
+    internal static void Restore(TMP_Text text)
+    {
+        if (_baseSizes.TryGetValue(text, out StrongBox<float> box))
+        {
+            text.fontSize = box.Value;
+        }
+    }
+
+    /// <remarks>Starts at prefab size, set by caller; steps down until preferred height fits limit.</remarks>
+    private static bool FitTo(TMP_Text text, float limit, float minSize)
+    {
         string value = text.text;
         if (string.IsNullOrEmpty(value))
         {
             return true;
         }
 
+        float baseSize = text.fontSize;
         float width = text.rectTransform.rect.width;
-        float limit = text.GetPreferredValues(Probe(maxLines), width, 0f).y + Slack;
+        limit += Slack;
         if (text.GetPreferredValues(value, width, 0f).y <= limit)
         {
             return true;
         }
 
-        float min = Math.Min(text.fontSizeMin, baseSize);
+        float min = Math.Min(minSize > 0f ? minSize : text.fontSizeMin, baseSize);
         for (float size = baseSize - Step; size > min; size -= Step)
         {
             text.fontSize = size;
@@ -56,15 +85,6 @@ internal static class LineFit
 
         text.fontSize = min;
         return text.GetPreferredValues(value, width, 0f).y <= limit;
-    }
-
-    /// <summary>Sets prefab font size again, if plugin changed it.</summary>
-    internal static void Restore(TMP_Text text)
-    {
-        if (_baseSizes.TryGetValue(text, out StrongBox<float> box))
-        {
-            text.fontSize = box.Value;
-        }
     }
 
     private static string Probe(int lines) => string.Join("\n", Enumerable.Repeat("A", lines));

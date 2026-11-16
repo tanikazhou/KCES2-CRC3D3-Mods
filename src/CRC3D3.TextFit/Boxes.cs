@@ -1,6 +1,7 @@
 using AdvSystem;
 using CRC.UI;
 using CRC.UI.SNS;
+using CRCRomanceSystem;
 using HarmonyLib;
 using TMPro;
 using UnityEngine;
@@ -31,8 +32,23 @@ internal static class Boxes
     internal static readonly Box IngredientsTitle = new("Cooking", "IngredientsTitle", "one line up to panel edge",
         "Widens the ingredients title of the recipe panel to the right. Off: a long title wraps to two lines.");
 
+    /// <summary>Profile text of player edit status.</summary>
+    internal static readonly Box ProfileText = new("Edit", "ProfileText", "box height",
+        "Shrinks the player profile text that is longer than its box. Off: the end of a long profile is cut.");
+
+    /// <summary>Command names of romance mouse control panel.</summary>
+    internal static readonly Box MouseControlText = new("Romance", "MouseControlText", "2 lines",
+        "Shrinks mouse control command names that are longer than two lines. Off: a long name runs over the next row.");
+
     /// <summary>All boxes, in setting order.</summary>
-    internal static readonly Box[] All = [Choice, PostBody, Comment, TrendTitle, CardTitle.Box, IngredientsTitle, PictureFit.Box];
+    internal static readonly Box[] All =
+        [Choice, PostBody, Comment, TrendTitle, CardTitle.Box, IngredientsTitle, RecipeTile.Box, ProfileText, MouseControlText, PictureFit.Box];
+
+    /// <remarks>Prefab minimum of profile text is 1 pt; 18 pt is the minimum of the other boxes.</remarks>
+    private const float ProfileMinSize = 18f;
+
+    /// <remarks>Prefab minimum (18 pt) is above prefab size (15 pt); 11 pt keeps two short words readable.</remarks>
+    private const float MouseControlMinSize = 11f;
 
     private const string IngredientsTitleName = "UseItemTitle";
 
@@ -47,6 +63,12 @@ internal static class Boxes
 
     private static readonly AccessTools.FieldRef<CookingControl, GameObject> _recipeDetailPanel =
         AccessTools.FieldRefAccess<CookingControl, GameObject>("RecipeSyousaiPanel");
+
+    private static readonly AccessTools.FieldRef<EditUIStatus, TextMeshProUGUI> _profileText =
+        AccessTools.FieldRefAccess<EditUIStatus, TextMeshProUGUI>("m_profileText");
+
+    private static readonly string[] _mouseTextFields =
+        ["mouseWheelControlText", "mouseMiddleClickControlText", "mouseLeftClickControlText", "mouseRightClickControlText"];
 
     private static TMP_Text _ingredientsTitle;
 
@@ -97,6 +119,53 @@ internal static class Boxes
             {
                 IngredientsTitle.Apply(label, () => Widen.ToRight(label), () => Widen.Restore(label));
             }
+        }
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(CookingRecipeText), "Start")]
+        private static void AfterRecipeTileStart(CookingRecipeText __instance) => RecipeTile.Apply(__instance);
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(CookingRecipeText), nameof(CookingRecipeText.ChangeNameText))]
+        private static void AfterRecipeTileName(CookingRecipeText __instance) => RecipeTile.Apply(__instance);
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(EditUIStatus), nameof(EditUIStatus.Initialization))]
+        private static void AfterEditStatus(EditUIStatus __instance)
+        {
+            TMP_Text text = _profileText(__instance);
+            if (text != null)
+            {
+                ProfileText.Apply(text, () => LineFit.FitHeight(text, ProfileMinSize), () => LineFit.Restore(text));
+            }
+        }
+
+        /// <remarks>
+        /// Panel sets its texts from Update every frame and has no own Awake;
+        /// register once per scene, then <see cref="Refit"/> follows text changes.
+        /// </remarks>
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(PlayController), "Awake")]
+        private static void AfterPlayControllerAwake()
+        {
+            if (Plugin.Guard.IsOff(MouseControlText.Feature))
+            {
+                return;
+            }
+
+            Plugin.Guard.Run(MouseControlText.Feature, () =>
+            {
+                foreach (MouseControlPanelController panel in UnityEngine.Object.FindObjectsOfType<MouseControlPanelController>(true))
+                {
+                    foreach (string field in _mouseTextFields)
+                    {
+                        if (AccessTools.Field(typeof(MouseControlPanelController), field)?.GetValue(panel) is TMP_Text text)
+                        {
+                            MouseControlText.Apply(text, () => LineFit.Fit(text, 2, MouseControlMinSize), () => LineFit.Restore(text));
+                        }
+                    }
+                }
+            });
         }
 
         [HarmonyPostfix]

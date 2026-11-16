@@ -3,7 +3,9 @@
 Fits text that is longer than its text box, for example translated text. Text that fits keeps its size.
 
 - Choices: shrinks choice text that is longer than two lines.
-- Cooking: widens the ingredients title of the recipe panel to the right, so it stays on one line.
+- Cooking: widens the ingredients title of the recipe panel to the right, so it stays on one line, and shrinks recipe names that are wider than their tile.
+- Edit: shrinks the player profile text that is longer than its box.
+- Romance: shrinks mouse control command names that are longer than two lines.
 - Reception: shrinks card titles that are wider than the card. The game cuts them at the card edge, also long Japanese titles.
 - SNS: shrinks post text and comments that are longer than two lines, and trend titles that are longer than one line.
 - Pictures: widens label pictures to the shape of the loaded picture, so a wider translated label keeps its letter size. Labels grow to the right or from their center, up to the free space of the layout.
