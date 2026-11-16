@@ -21,6 +21,7 @@ At time of writing, CRC3D3.KCES2LoaderFix also works on COM3D2.5 (which loads KC
 
 | Plugin                                                       | Effect                                                                              |
 |--------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| [CRC3D3.CustomScripts](src/CRC3D3.CustomScripts/README.md)   | Loads `.ks` script files from mod folders: replaces game scripts or adds new ones.  |
 | [CRC3D3.DebugTools](src/CRC3D3.DebugTools/README.md)         | Shows a debug overlay with the field event points in range and their scripts.       |
 | [CRC3D3.EscMenu](src/CRC3D3.EscMenu/README.md)               | Adds the Esc menu rows that other plugins declare, with shared groups.              |
 | [CRC3D3.KCES2LoaderFix](src/CRC3D3.KCES2LoaderFix/README.md) | Fixes KCES2 started from CRC3D3 (Edit buttons) loading without its BepInEx plugins. |
