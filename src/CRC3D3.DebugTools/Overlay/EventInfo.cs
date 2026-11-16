@@ -132,9 +132,9 @@ internal static class EventInfo
         sb.Append("    prompt \"").Append(f.interactPrompt.text).Append('"').AppendLine();
         sb.Append("    days ").Append(Join(f.availableDaySections)).Append("  times ").Append(Join(f.availableTimeSections))
             .Append("  ranges ").Append(Ranges(f.availableTimeRanges)).Append("  limit ").Append(f.executionLimitType).AppendLine();
-        if (f.requiresHeroineFollow || f.requiresWorkLocationId != 0)
+        if (f.heroineFollowCondition != Field.HeroineFollowCondition.None || f.requiresWorkLocationId != 0)
         {
-            sb.Append("    needs ").Append(f.requiresHeroineFollow ? "follower " : string.Empty)
+            sb.Append("    needs ").Append(Follower(f.heroineFollowCondition))
                 .Append(f.requiresWorkLocationId != 0 ? "work spot " + f.requiresWorkLocationId : string.Empty).AppendLine();
         }
 
@@ -144,6 +144,14 @@ internal static class EventInfo
         _rows[f] = row;
         return row;
     }
+
+    /// <summary>Gets follower condition text of event row.</summary>
+    private static string Follower(Field.HeroineFollowCondition condition) => condition switch
+    {
+        Field.HeroineFollowCondition.Required => "follower ",
+        Field.HeroineFollowCondition.Forbidden => "no follower ",
+        _ => string.Empty,
+    };
 
     /// <summary>Gets where script file comes from.</summary>
     private static string Source(string file)
