@@ -174,6 +174,39 @@ private static void Attach(KCES2EditSliderHandle handle)
 }
 ```
 
+## Simple code
+
+The build finds code that nothing uses (IDE0005, IDE0059, CS0169). It does not find code that runs but has no reason. These rules are conventions. Authors apply them, and reviewers check them.
+
+1. Reasons. Each hook, field, setting, log field, branch, helper, return value and build property exists for one of these reasons:
+   - a production call site that needs it
+   - a test that fails without it and checks behavior that a production call site uses. A test that checks only the part itself (its value or its return value) is no reason.
+   - checked behavior of a program, library or tool that the code depends on. Examples are KCES2, CRC3D3, Unity and its Mono runtime, BepInEx, HarmonyX, Doorstop and the .NET SDK. The check is in its code, source, docs or a test.
+   - a decision of the repo owner, recorded in a commit message.
+
+   If nothing breaks without a part, remove the part.
+2. Least invasive mechanism. Use the first step that does the job:
+   1. data or configuration file
+   2. one action at plugin start
+   3. public API or event of KCES2, CRC3D3, Unity or BepInEx
+   4. reflection on a private member of KCES2 or CRC3D3
+   5. Harmony patch on a KCES2 or CRC3D3 method
+   6. Harmony patch on a .NET or Unity method
+   7. transpiler
+   8. native call (`DllImport`)
+
+   For step 4 and below, a `<remarks>` sentence tells why the step above does not do the job. The sentence states a fact about the code (Comments rule 4). If the code can point to the source of the fact, the sentence names it: a `cref` to the KCES2 or CRC3D3 member, the runtime method or the test. Probe results, dates and decisions go into the commit message (Comments rule 3).
+3. Dirty code. These kinds need the reason of rule 2. Without it, they go:
+   - a native call where the managed API does the same in this runtime (on Windows, Unity Mono's `Environment.SetEnvironmentVariable` calls `SetEnvironmentVariableW` itself)
+   - a patch on a .NET or Unity method where a KCES2 or CRC3D3 method or a one-time action does the job
+   - a change to KCES2 or CRC3D3 behavior that the fix does not need (for example another process start mode)
+   - save and restore of global state that nothing reads later
+   - a log field, counter or probe that outlives its investigation. A log line that proves that a feature ran or had its effect is no probe, and it stays.
+   - code "in case", without a known scenario
+   - reflection on a private member where a public member does the job.
+4. Cause before code. A fix rests on a checked cause, or on a test that tells the possible causes apart. A passing test proves the fix, not the explanation. If a cause is not checked, the `<remarks>` says "probably", and the commit message tells what is not checked.
+5. Change of cause or design. List each part of the feature with its reason, and show the list with the change. Propose to remove each part whose reason is gone. Remove the parts that the repo owner approves.
+
 ## Unity pitfalls
 
 No tool finds these errors, unless the rule names one. Reviewers look for them in every plugin.
