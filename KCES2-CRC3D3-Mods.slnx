@@ -26,6 +26,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/CRC3D3.DebugTools/CRC3D3.DebugTools.csproj" />
+    <Project Path="src/CRC3D3.EscMenu/CRC3D3.EscMenu.csproj" />
     <Project Path="src/CRC3D3.KCES2LoaderFix/CRC3D3.KCES2LoaderFix.csproj" />
     <Project Path="src/CRC3D3.KeyHints/CRC3D3.KeyHints.csproj" />
     <Project Path="src/CRC3D3.UiSkin/CRC3D3.UiSkin.csproj" />
@@ -36,6 +37,7 @@
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />
     <Project Path="tests/CRC3D3.DebugTools.Tests/CRC3D3.DebugTools.Tests.csproj" />
+    <Project Path="tests/CRC3D3.EscMenu.Tests/CRC3D3.EscMenu.Tests.csproj" />
     <Project Path="tests/CRC3D3.KCES2LoaderFix.Tests/CRC3D3.KCES2LoaderFix.Tests.csproj" />
     <Project Path="tests/CRC3D3.KeyHints.Tests/CRC3D3.KeyHints.Tests.csproj" />
     <Project Path="tests/CRC3D3.UiSkin.Tests/CRC3D3.UiSkin.Tests.csproj" />
