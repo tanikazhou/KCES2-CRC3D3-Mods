@@ -41,7 +41,7 @@ public class Plugin : BaseUnityPlugin
         {
             ElevatorBlock.Init();
             _harmony.PatchAll(typeof(MenuHooks));
-        });
+        }, [new OnFeatureOff(MenuController.ClosePanel)]);
 
         Log.LogInfo($"Hooks: {_harmony.GetPatchedMethods().Count()} game methods patched");
     }

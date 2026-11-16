@@ -59,6 +59,7 @@ internal static class MenuController
     }
 
     /// <summary>Closes group panel if one is open.</summary>
+    /// <remarks>Also runs when feature turns off (<see cref="OnFeatureOff"/>), so an open panel never keeps input.</remarks>
     public static void ClosePanel()
     {
         if (_panel?.OpenGroup == null) return;

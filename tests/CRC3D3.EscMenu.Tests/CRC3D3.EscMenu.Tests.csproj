@@ -2,6 +2,8 @@
   <ItemGroup>
     <Compile Include="../../src/CRC3D3.EscMenu/Discovery/*.cs" Link="Tested/Discovery/%(Filename)%(Extension)" />
     <Compile Include="../../src/CRC3D3.EscMenu/Layout/*.cs" Link="Tested/Layout/%(Filename)%(Extension)" />
+    <Compile Include="../../src/CRC3D3.EscMenu/OnFeatureOff.cs" Link="Tested/%(Filename)%(Extension)" />
     <Compile Include="../KCES2.Fusebox.Tests/Support/LogCapture.cs" Link="Support/LogCapture.cs" />
   </ItemGroup>
+  <Import Project="../../src/KCES2.Fusebox/KCES2.Fusebox.projitems" Label="Shared" />
 </Project>
