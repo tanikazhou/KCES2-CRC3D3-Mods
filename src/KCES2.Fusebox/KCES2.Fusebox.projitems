@@ -9,10 +9,12 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)ConfigurationManagerAttributes.cs"/>
     <Compile Include="$(MSBuildThisFileDirectory)FeatureGuard.cs"/>
-    <Compile Include="$(MSBuildThisFileDirectory)KeyHint.cs"/>
+    <Compile Include="$(MSBuildThisFileDirectory)IGuardedTag.cs"/>
+    <Compile Include="$(MSBuildThisFileDirectory)KeyHint.cs" Condition="'$(FuseboxKeyHint)' == 'true'"/>
     <Compile Include="$(MSBuildThisFileDirectory)KeyInput.cs"/>
     <Compile Include="$(MSBuildThisFileDirectory)ManagerObjectCheck.cs"/>
     <Compile Include="$(MSBuildThisFileDirectory)SettingList.cs"/>
+    <Compile Include="$(MSBuildThisFileDirectory)SettingList.KeyHint.cs" Condition="'$(FuseboxKeyHint)' == 'true'"/>
   </ItemGroup>
   <ItemGroup>
     <Content Include="$(MSBuildThisFileDirectory)README.md"/>

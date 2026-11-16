@@ -14,7 +14,7 @@ namespace CRC3D3.KeyHints;
 
 /// <summary>Key hints for CRC3D3: rows for keys that other plugins declare with key hint tags.</summary>
 /// <remarks>
-/// <para>At start, plugin reads <see cref="KeyHint"/> tags on settings of all loaded plugins (by class name, no reference).
+/// <para>At start, plugin reads <c>KeyHint</c> tags on settings of all loaded plugins (by class name, no reference).
 /// Rows rebuild only after a tag change, a setting change, a context change or a font change; no per-frame call into other plugins.</para>
 /// <para>Plugin <c>Update</c> runs feature ticks; it needs <c>HideManagerGameObject = true</c> in <c>BepInEx.cfg</c>.</para>
 /// </remarks>

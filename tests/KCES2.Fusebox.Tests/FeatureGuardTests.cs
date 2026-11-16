@@ -310,6 +310,18 @@ public class FeatureGuardTests : IDisposable
     }
 
     [Fact]
+    public void Disable_AnyGuardedTag_MarkFailedOnce()
+    {
+        var tag = new CountingTag();
+        _guard.Start("A", static () => { }, [tag]);
+
+        _guard.Fail("A", new Exception());
+        _guard.Fail("A", new Exception());
+
+        tag.Calls.Should().Be(1, "guard knows tags only through IGuardedTag");
+    }
+
+    [Fact]
     public void Disable_ChangedRunsOutsideLock()
     {
         var lockFree = new List<bool>();
@@ -344,5 +356,13 @@ public class FeatureGuardTests : IDisposable
 
         on.Value.Should().BeTrue();
         File.ReadAllText(path).Should().Be(before);
+    }
+
+    /// <summary>Guarded tag that is no Fusebox tag class; counts calls.</summary>
+    private sealed class CountingTag : IGuardedTag
+    {
+        public int Calls;
+
+        public void MarkFailed() => Calls++;
     }
 }

@@ -1,3 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <FuseboxKeyHint>true</FuseboxKeyHint>
+    <FuseboxMenuRow>true</FuseboxMenuRow>
+  </PropertyGroup>
   <Import Project="../../src/KCES2.Fusebox/KCES2.Fusebox.projitems" Label="Shared" />
 </Project>

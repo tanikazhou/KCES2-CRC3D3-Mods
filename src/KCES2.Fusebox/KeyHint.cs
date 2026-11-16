@@ -14,6 +14,7 @@ namespace KCES2.Fusebox;
 /// reader treats missing field as default.</para>
 /// <para>No reference to key hints plugin: without it installed, tag has no effect and plugin runs normally.
 /// Class stays internal, one copy per plugin, so plugins do not conflict.</para>
+/// <para>Opt-in: plugin project sets <c>FuseboxKeyHint</c> to <c>true</c>.</para>
 /// <para>Plugin writes <see cref="Label"/> and <see cref="Active"/> on main thread, then calls <see cref="Changed"/>.
 /// Keep tag object in field to change it later. Only <see cref="FeatureGuard"/> writes <see cref="Failed"/>.</para>
 /// <para>On <see langword="bool"/> setting with fixed <see cref="Key"/>, setting value is feature switch: <see langword="false"/> hides row.</para>
@@ -27,7 +28,7 @@ namespace KCES2.Fusebox;
 /// _hint.Changed?.Invoke();
 /// </code>
 /// </example>
-internal sealed class KeyHint
+internal sealed class KeyHint : IGuardedTag
 {
     /// <summary>Row text, English; <see langword="null"/> = shown name of setting.</summary>
     public string? Label;
@@ -54,4 +55,11 @@ internal sealed class KeyHint
     /// <summary>Change signal, filled by key hints plugin; <see langword="null"/> while none runs.</summary>
     /// <remarks>Safe to call from any thread: handler only marks rows for rebuild.</remarks>
     public Action? Changed;
+
+    /// <summary>Hides row of stopped feature: sets <see cref="Failed"/>, then calls <see cref="Changed"/>.</summary>
+    void IGuardedTag.MarkFailed()
+    {
+        Failed = true;
+        Changed?.Invoke();
+    }
 }

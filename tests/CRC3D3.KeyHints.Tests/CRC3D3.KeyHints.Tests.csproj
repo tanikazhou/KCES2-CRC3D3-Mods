@@ -1,4 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <FuseboxKeyHint>true</FuseboxKeyHint>
+  </PropertyGroup>
   <ItemGroup>
     <Compile Include="../../src/CRC3D3.KeyHints/Discovery/*.cs" Link="Tested/Discovery/%(Filename)%(Extension)" />
     <Compile Include="../../src/CRC3D3.KeyHints/Rows/*.cs" Link="Tested/Rows/%(Filename)%(Extension)" />

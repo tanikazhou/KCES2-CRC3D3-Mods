@@ -35,8 +35,8 @@ internal sealed class FeatureGuard
     private readonly HashSet<string> _off = new(StringComparer.Ordinal);
     private readonly List<Entry> _ticks = [];
 
-    /// <remarks>Key hints per feature, hidden when feature turns off; guarded by same lock as stopped features.</remarks>
-    private readonly Dictionary<string, KeyHint[]> _hints = new(StringComparer.Ordinal);
+    /// <remarks>Tags per feature, marked when feature turns off; guarded by same lock as stopped features.</remarks>
+    private readonly Dictionary<string, IGuardedTag[]> _tags = new(StringComparer.Ordinal);
 
     /// <remarks>Count of stopped features, so <see cref="IsOff"/> skips lock while none is stopped (normal case, called per frame).</remarks>
     private volatile int _offCount;
@@ -66,24 +66,24 @@ internal sealed class FeatureGuard
     /// <summary>Runs start steps (Bind, patches, registration).</summary>
     /// <param name="feature">Feature name.</param>
     /// <param name="start">Start steps.</param>
-    /// <param name="hints">Key hints of feature, or <see langword="null"/>.
-    /// When feature turns off, guard sets <see cref="KeyHint.Failed"/> and calls <see cref="KeyHint.Changed"/>.</param>
+    /// <param name="tags">Tags of feature (key hints, menu rows), or <see langword="null"/>.
+    /// When feature turns off, guard calls <see cref="IGuardedTag.MarkFailed"/> on each.</param>
     /// <returns><see langword="true"/> if start steps ran without exception; otherwise, <see langword="false"/> (feature is then off).</returns>
-    /// <remarks>Hints of repeated feature name add to stored ones. If feature is off already, its hints hide at once.</remarks>
-    public bool Start(string feature, Action start, KeyHint[]? hints = null)
+    /// <remarks>Tags of repeated feature name add to stored ones. If feature is off already, its tags are marked at once.</remarks>
+    public bool Start(string feature, Action start, IGuardedTag[]? tags = null)
     {
-        if (hints is { Length: > 0 })
+        if (tags is { Length: > 0 })
         {
             bool off;
             lock (_off)
             {
-                _hints[feature] = _hints.TryGetValue(feature, out KeyHint[]? stored) ? [.. stored, .. hints] : hints;
+                _tags[feature] = _tags.TryGetValue(feature, out IGuardedTag[]? stored) ? [.. stored, .. tags] : tags;
                 off = _off.Contains(feature);
             }
 
             if (off)
             {
-                HideHints(feature, hints);
+                MarkFailed(feature, tags);
             }
         }
 
@@ -152,7 +152,7 @@ internal sealed class FeatureGuard
 
     private void Disable(string feature, string phase, Exception e)
     {
-        KeyHint[]? hints;
+        IGuardedTag[]? tags;
         lock (_off)
         {
             if (!_off.Add(feature))
@@ -161,35 +161,34 @@ internal sealed class FeatureGuard
             }
 
             _offCount = _off.Count;
-            _hints.TryGetValue(feature, out hints);
+            _tags.TryGetValue(feature, out tags);
         }
 
         _log.LogError($"{feature} off ({phase}): {e}");
-        if (hints != null)
+        if (tags != null)
         {
-            HideHints(feature, hints);
+            MarkFailed(feature, tags);
         }
     }
 
-    /// <summary>Hides key hint rows of stopped feature.</summary>
-    /// <remarks>Runs outside lock: <see cref="KeyHint.Changed"/> is code of key hints plugin.</remarks>
-    private void HideHints(string feature, KeyHint?[] hints)
+    /// <summary>Marks tags of stopped feature.</summary>
+    /// <remarks>Runs outside lock: tag can call code of other plugin (key hint change signal).</remarks>
+    private void MarkFailed(string feature, IGuardedTag?[] tags)
     {
-        foreach (KeyHint? hint in hints)
+        foreach (IGuardedTag? tag in tags)
         {
-            if (hint == null)
+            if (tag == null)
             {
                 continue;
             }
 
-            hint.Failed = true;
             try
             {
-                hint.Changed?.Invoke();
+                tag.MarkFailed();
             }
             catch (Exception e)
             {
-                _log.LogWarning($"{feature} key hint not updated: {e.Message}");
+                _log.LogWarning($"{feature} tag not updated: {e.Message}");
             }
         }
     }

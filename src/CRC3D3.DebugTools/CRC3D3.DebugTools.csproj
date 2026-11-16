@@ -1,6 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <GameTarget>CRC3D3</GameTarget>
+    <FuseboxKeyHint>true</FuseboxKeyHint>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="Com3d2Native"><HintPath>$(Crc3d3Managed)/Com3d2Native.dll</HintPath><Private>false</Private></Reference>

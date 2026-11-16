@@ -23,7 +23,7 @@ namespace KCES2.Fusebox;
 /// Camera = settings.Bind("Camera", "Enabled", true, "Move camera to nails.", label: "KCES2 camera");
 /// </code>
 /// </example>
-internal sealed class SettingList
+internal sealed partial class SettingList
 {
     private const int FirstOrder = 10000;
 
@@ -78,11 +78,10 @@ internal sealed class SettingList
     /// <param name="acceptableValues">Allowed values, or <see langword="null"/>.</param>
     /// <param name="label">Shown name; <see langword="null"/> = made from <paramref name="key"/>.</param>
     /// <param name="attributes">Tag with more fields, one object per setting; list adds its own fields where caller left them null.</param>
-    /// <param name="hint">Key hint row for this setting, or <see langword="null"/>.</param>
     public ConfigEntry<T> Bind<T>(string section, string key, T defaultValue, string description,
         AcceptableValueBase? acceptableValues = null,
-        string? label = null, ConfigurationManagerAttributes? attributes = null, KeyHint? hint = null) =>
-        Add(section, key, defaultValue, description, acceptableValues, label, attributes, hint, false);
+        string? label = null, ConfigurationManagerAttributes? attributes = null) =>
+        Add(section, key, defaultValue, description, acceptableValues, label, attributes, null, false);
 
     /// <summary>Binds setting that ConfigurationManager shows only with "Advanced settings" on.</summary>
     /// <param name="section">Config file section.</param>
@@ -92,15 +91,14 @@ internal sealed class SettingList
     /// <param name="acceptableValues">Allowed values, or <see langword="null"/>.</param>
     /// <param name="label">Shown name; <see langword="null"/> = made from <paramref name="key"/>.</param>
     /// <param name="attributes">Tag with more fields, one object per setting; list adds its own fields where caller left them null.</param>
-    /// <param name="hint">Key hint row for this setting, or <see langword="null"/>.</param>
     public ConfigEntry<T> BindAdvanced<T>(string section, string key, T defaultValue, string description,
         AcceptableValueBase? acceptableValues = null,
-        string? label = null, ConfigurationManagerAttributes? attributes = null, KeyHint? hint = null) =>
-        Add(section, key, defaultValue, description, acceptableValues, label, attributes, hint, true);
+        string? label = null, ConfigurationManagerAttributes? attributes = null) =>
+        Add(section, key, defaultValue, description, acceptableValues, label, attributes, null, true);
 
     private ConfigEntry<T> Add<T>(string section, string key, T defaultValue, string description,
         AcceptableValueBase? acceptableValues,
-        string? label, ConfigurationManagerAttributes? attributes, KeyHint? hint, bool advanced)
+        string? label, ConfigurationManagerAttributes? attributes, object? extraTag, bool advanced)
     {
         attributes ??= new ConfigurationManagerAttributes();
         attributes.DispName = label ?? attributes.DispName ?? ToLabel(key);
@@ -108,8 +106,8 @@ internal sealed class SettingList
         attributes.Order ??= _nextOrder--;
         if (advanced) attributes.IsAdvanced = true;
 
-        // ConfigurationManager stops reading tags at first unknown tag object, so hint goes after its attributes.
-        object[] tags = hint == null ? [attributes] : [attributes, hint];
+        // ConfigurationManager stops reading tags at first unknown tag object, so extra tag goes after its attributes.
+        object[] tags = extraTag == null ? [attributes] : [attributes, extraTag];
         return _config.Bind(section, key, defaultValue, new ConfigDescription(description, acceptableValues, tags));
     }
 }

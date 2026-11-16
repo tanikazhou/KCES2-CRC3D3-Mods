@@ -15,6 +15,16 @@ If you want to compile everything, you can add all files by importing the .proji
 <Import Project=".../KCES2.Fusebox/KCES2.Fusebox.projitems" Label="Shared"/>
 ```
 
+Contract classes are opt-in. Set the property in your .csproj to compile them:
+
+- `FuseboxKeyHint`: `KeyHint.cs`, `SettingList.KeyHint.cs`
+
+```xml
+<PropertyGroup>
+    <FuseboxKeyHint>true</FuseboxKeyHint>
+</PropertyGroup>
+```
+
 But you still need dependencies in your .csproj if you want to compile:
 
 ```xml
