@@ -7,13 +7,21 @@ namespace CRC3D3.EscMenu.Game;
 /// <summary>Hooks on Esc menu open, close, close completion and game row click.</summary>
 internal static class MenuHooks
 {
+    /// <remarks>Own catch with <see cref="KCES2.Fusebox.FeatureGuard.Fail"/>: a lambda that captures the menu allocates on each open.</remarks>
     [HarmonyPostfix]
     [HarmonyPatch(typeof(MainMenuManager), nameof(MainMenuManager.Open))]
     private static void AfterOpen(MainMenuManager __instance)
     {
         if (Plugin.Guard.IsOff(MenuController.Feature)) return;
 
-        Plugin.Guard.Run(MenuController.Feature, () => MenuController.OnOpen(__instance));
+        try
+        {
+            MenuController.OnOpen(__instance);
+        }
+        catch (Exception e)
+        {
+            Plugin.Guard.Fail(MenuController.Feature, e);
+        }
     }
 
     [HarmonyPostfix]

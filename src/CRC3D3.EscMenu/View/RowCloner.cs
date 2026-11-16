@@ -14,12 +14,13 @@ internal static class RowCloner
     /// <param name="parent">Row list.</param>
     /// <param name="name">GameObject name.</param>
     /// <param name="onClick">Click handler.</param>
+    /// <param name="text">Text component of new row, for <see cref="SetLabel"/>.</param>
     /// <returns>New row.</returns>
     /// <remarks>
     /// Removes localization (it would write game text back), runtime listeners and persistent listeners of game row.
     /// Game rebinds listeners only on buttons of its own row array, so clone keeps only <paramref name="onClick"/>.
     /// </remarks>
-    public static GameObject Clone(Transform template, Transform parent, string name, UnityAction onClick)
+    public static GameObject Clone(Transform template, Transform parent, string name, UnityAction onClick, out TextMeshProUGUI text)
     {
         GameObject row = Object.Instantiate(template.gameObject, parent, false);
         row.name = name;
@@ -30,15 +31,16 @@ internal static class RowCloner
         for (int i = 0; i < button.onClick.GetPersistentEventCount(); i++) button.onClick.SetPersistentListenerState(i, UnityEventCallState.Off);
 
         button.onClick.AddListener(onClick);
+        text = row.GetComponentInChildren<TextMeshProUGUI>(true);
         return row;
     }
 
     /// <summary>Sets row text.</summary>
-    /// <param name="row">Row made by <see cref="Clone"/>.</param>
+    /// <param name="text">Text component from <see cref="Clone"/>.</param>
     /// <param name="label">Text.</param>
-    public static void SetLabel(GameObject row, string label)
+    /// <remarks>Same text is not set again, so text hooks of other plugins see only changes.</remarks>
+    public static void SetLabel(TextMeshProUGUI text, string label)
     {
-        TextMeshProUGUI text = row.GetComponentInChildren<TextMeshProUGUI>(true);
         if (text.text != label) text.text = label;
     }
 }

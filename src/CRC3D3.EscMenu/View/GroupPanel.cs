@@ -1,4 +1,5 @@
 using CRC3D3.EscMenu.Layout;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
@@ -26,6 +27,7 @@ internal sealed class GroupPanel
     private readonly PanelInputLayer _layer;
     private readonly Action<int> _onClick;
     private readonly List<GameObject> _slots = [];
+    private readonly List<TextMeshProUGUI> _texts = [];
     private readonly int _fit;
     private bool _layerOn;
 
@@ -107,13 +109,14 @@ internal sealed class GroupPanel
         while (_slots.Count < shown)
         {
             int slot = _slots.Count;
-            _slots.Add(RowCloner.Clone(_main.Template, _list, "EscMenuPanelRow" + slot, () => _onClick(slot)));
+            _slots.Add(RowCloner.Clone(_main.Template, _list, "EscMenuPanelRow" + slot, () => _onClick(slot), out TextMeshProUGUI text));
+            _texts.Add(text);
         }
 
         for (int i = 0; i < _slots.Count; i++)
         {
             bool on = i < shown;
-            if (on) RowCloner.SetLabel(_slots[i], labels[i]);
+            if (on) RowCloner.SetLabel(_texts[i], labels[i]);
             if (_slots[i].activeSelf != on) _slots[i].SetActive(on);
         }
 

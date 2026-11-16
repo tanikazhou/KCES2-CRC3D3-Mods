@@ -1,5 +1,6 @@
 using CRC3D3.EscMenu.Layout;
 using CRC.UI;
+using TMPro;
 using UnityEngine;
 
 namespace CRC3D3.EscMenu.View;
@@ -30,6 +31,7 @@ internal sealed class MainRows
     private readonly float _bottomBaseY;
     private readonly Action<int> _onClick;
     private readonly List<GameObject> _slots = [];
+    private readonly List<TextMeshProUGUI> _texts = [];
 
     private MainRows(MainMenuManager menu, Action<int> onClick)
     {
@@ -103,15 +105,16 @@ internal sealed class MainRows
         while (_slots.Count < shown)
         {
             int slot = _slots.Count;
-            GameObject row = RowCloner.Clone(Template, _list, "EscMenuRow" + slot, () => _onClick(slot));
+            GameObject row = RowCloner.Clone(Template, _list, "EscMenuRow" + slot, () => _onClick(slot), out TextMeshProUGUI text);
             row.transform.SetSiblingIndex(Template.GetSiblingIndex() + 1 + slot);
             _slots.Add(row);
+            _texts.Add(text);
         }
 
         for (int i = 0; i < _slots.Count; i++)
         {
             bool on = i < shown;
-            if (on) RowCloner.SetLabel(_slots[i], entries[i].Label);
+            if (on) RowCloner.SetLabel(_texts[i], entries[i].Label);
             if (_slots[i].activeSelf != on) _slots[i].SetActive(on);
         }
 
