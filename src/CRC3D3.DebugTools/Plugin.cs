@@ -1,6 +1,5 @@
 using BepInEx;
 using BepInEx.Logging;
-using CRC3D3.DebugTools.Menu;
 using CRC3D3.DebugTools.Overlay;
 using HarmonyLib;
 using KCES2.Fusebox;
@@ -24,9 +23,6 @@ public class Plugin : BaseUnityPlugin
     internal static ManualLogSource Log;
 
     internal static FeatureGuard Guard;
-
-    /// <summary>Esc menu rows, read by <c>CRC3D3.EscMenu</c> through reflection.</summary>
-    internal static readonly MenuRow[] EscMenuRows = ClockRows.All;
 
     /// <remarks>Never dispose: HarmonyX <c>Dispose</c> calls <see cref="Harmony.UnpatchSelf"/>.</remarks>
     private static Harmony _harmony;
@@ -57,8 +53,6 @@ public class Plugin : BaseUnityPlugin
             EventInfo.Bind(settings);
             _harmony.PatchAll(typeof(EventInfo.Hooks));
         });
-
-        Guard.Start(ClockMenu.Feature, () => ClockMenu.Bind(settings), [.. ClockRows.All]);
 
         Log.LogInfo($"Hooks: {_harmony.GetPatchedMethods().Count()} game methods patched");
     }

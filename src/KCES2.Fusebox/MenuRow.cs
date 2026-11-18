@@ -21,19 +21,19 @@ namespace KCES2.Fusebox;
 /// </remarks>
 /// <example>
 /// <code>
-/// internal static class ClockRows
+/// internal static class ReloadRows
 /// {
-///     internal static readonly MenuRow NextSlot = new()
+///     internal static readonly MenuRow Reload = new()
 ///     {
-///         Group = "Cheats", Order = 100, Label = "Next time slot", Run = () =&gt; ClockMenu.RunNextTimeSlot(),
+///         Group = "Tools", Order = 100, Label = "Reload settings", Run = () =&gt; ReloadMenu.RunReload(),
 ///     };
-///     internal static readonly MenuRow[] All = [NextSlot];
+///     internal static readonly MenuRow[] All = [Reload];
 /// }
 ///
 /// // Main plugin class:
-/// internal static readonly MenuRow[] EscMenuRows = ClockRows.All;
+/// internal static readonly MenuRow[] EscMenuRows = ReloadRows.All;
 /// // Awake:
-/// Guard.Start(ClockMenu.Feature, () =&gt; ClockMenu.Bind(settings), [.. ClockRows.All]);
+/// Guard.Start(ReloadMenu.Feature, () =&gt; ReloadMenu.Bind(settings), [.. ReloadRows.All]);
 /// </code>
 /// </example>
 internal sealed class MenuRow : IGuardedTag
