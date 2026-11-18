@@ -7,8 +7,8 @@ namespace CRC3D3.EscMenu.View;
 
 /// <summary>Plugin rows and group rows in main list of one Esc menu object.</summary>
 /// <remarks>
-/// <para>Rows go after last game row (<c>Belongings</c>), in plan order. Rows are reused between opens; only text and
-/// <c>SetActive</c> change.</para>
+/// <para>Rows are clones of <c>Belongings</c> and go after last game row shown at first open (since 2026-11-18 update:
+/// <c>TimeSkip</c>), in plan order. Rows are reused between opens; only text and <c>SetActive</c> change.</para>
 /// <para>Grid of <c>List</c> places rows, but frame does not resize: bottom cap <c>Bottom</c> moves down one cell per shown row.</para>
 /// </remarks>
 internal sealed class MainRows
@@ -19,7 +19,7 @@ internal sealed class MainRows
     /// <summary>Path of bottom cap under menu.</summary>
     public const string BottomPath = "Window/ButtonList/Bottom";
 
-    /// <summary>Name of game row that rows are cloned from and placed after.</summary>
+    /// <summary>Name of game row that rows are cloned from.</summary>
     public const string TemplateName = "Belongings";
 
     /// <summary>Path of game's lit mark of character status row, under row list.</summary>
@@ -32,6 +32,7 @@ internal sealed class MainRows
     private readonly Action<int> _onClick;
     private readonly List<GameObject> _slots = [];
     private readonly List<TextMeshProUGUI> _texts = [];
+    private readonly int _lastGameRow = -1;
 
     private MainRows(MainMenuManager menu, Action<int> onClick)
     {
@@ -45,7 +46,9 @@ internal sealed class MainRows
         Fit = FitBelow(_bottom, Cell);
         foreach (Transform child in _list)
         {
-            if (child.gameObject.activeSelf) GameRows++;
+            if (!child.gameObject.activeSelf) continue;
+            GameRows++;
+            _lastGameRow = child.GetSiblingIndex();
         }
 
         LitTemplate = _list.Find(LitPath);
@@ -106,7 +109,7 @@ internal sealed class MainRows
         {
             int slot = _slots.Count;
             GameObject row = RowCloner.Clone(Template, _list, "EscMenuRow" + slot, () => _onClick(slot), out TextMeshProUGUI text);
-            row.transform.SetSiblingIndex(Template.GetSiblingIndex() + 1 + slot);
+            row.transform.SetSiblingIndex(_lastGameRow + 1 + slot);
             _slots.Add(row);
             _texts.Add(text);
         }
