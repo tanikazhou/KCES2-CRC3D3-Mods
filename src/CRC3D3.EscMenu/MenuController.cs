@@ -11,7 +11,7 @@ namespace CRC3D3.EscMenu;
 /// <remarks>
 /// <para>Rows are read at each menu open and after each keep-open row runs; never per frame.</para>
 /// <para>Close-then-run row: menu closes first, and action runs after game gives back input and clock
-/// (<c>GameManager.OnClosedMainMenuCompleted</c>), so events that it starts begin in field.</para>
+/// (<c>GameManager.ResumeFieldAfterMenu</c>, also called after map and status close), so events that it starts begin in field.</para>
 /// </remarks>
 internal static class MenuController
 {

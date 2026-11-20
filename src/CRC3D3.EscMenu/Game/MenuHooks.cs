@@ -34,7 +34,7 @@ internal static class MenuHooks
     }
 
     [HarmonyPostfix]
-    [HarmonyPatch(typeof(GameManager), "OnClosedMainMenuCompleted")]
+    [HarmonyPatch(typeof(GameManager), "ResumeFieldAfterMenu")]
     private static void AfterMenuClosed()
     {
         if (Plugin.Guard.IsOff(MenuController.Feature)) return;
