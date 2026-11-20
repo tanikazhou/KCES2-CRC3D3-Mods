@@ -47,7 +47,7 @@ internal static class PlayerPosition
     {
         _enabled = settings.Bind("Overlay", "Position", true,
             "Show the player's position (X, Y, Z) and facing as the first line of the debug overlay.");
-        _copyKey = settings.Bind("Overlay", "PositionCopyKey", new KeyboardShortcut(KeyCode.P, KeyCode.LeftShift),
+        _copyKey = settings.Bind("Overlay", "PositionCopyKey", new KeyboardShortcut(KeyCode.O, KeyCode.LeftShift),
             "Key that copies the player's position and facing to the clipboard and the log, as script tag values: "
             + "pos={\"x\":0.000,\"y\":0.000,\"z\":0.000} rot={\"x\":0,\"y\":0.0,\"z\":0}. Works while the debug overlay is hidden too.",
             hint: Hint);
