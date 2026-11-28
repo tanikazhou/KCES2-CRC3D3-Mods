@@ -75,6 +75,11 @@ internal static class PictureFit
         ["main_cook_button_material"] = _center,
         ["sns_word_alert"] = _center,
         ["sns_word_history"] = _center,
+        ["drone_top_button_take"] = _center,
+        ["photo_button_shoot01"] = _center,
+        ["photo_button_shoot02"] = _center,
+        ["prizes_button_capsule"] = _center,
+        ["prizes_button_exchange"] = _center,
     };
 
     private static readonly ConditionalWeakTable<Sprite, Rule> _bySprite = new();

@@ -3,6 +3,7 @@ using CRC.UI;
 using CRC.UI.SNS;
 using CRCRomanceSystem;
 using HarmonyLib;
+using MiniGameMode;
 using TMPro;
 using UnityEngine;
 
@@ -40,15 +41,31 @@ internal static class Boxes
     internal static readonly Box MouseControlText = new("Romance", "MouseControlText", "2 lines",
         "Shrinks mouse control command names that are longer than two lines. Off: a long name runs over the next row.");
 
+    /// <summary>Time left label of romance time panel.</summary>
+    internal static readonly Box TimeLeftLabel = new("Romance", "TimeLeftLabel", "one line up to panel edge",
+        "Widens the time left label of the romance time panel to the right, so it stays on one line. Off: a long label wraps to two lines.");
+
+    /// <summary>Explanation text of fish book pages.</summary>
+    internal static readonly Box FishExplanation = new("Fishing", "FishBookExplanation", "box height",
+        "Shrinks fish explanations that are longer than their box in the fish book. Off: the end of a long explanation runs out of the box.");
+
     /// <summary>All boxes, in setting order.</summary>
     internal static readonly Box[] All =
-        [Choice, PostBody, Comment, TrendTitle, CardTitle.Box, IngredientsTitle, RecipeTile.Box, ProfileText, MouseControlText, PictureFit.Box];
+        [
+            Choice, PostBody, Comment, TrendTitle, CardTitle.Box, IngredientsTitle, RecipeTile.Box, ProfileText, MouseControlText, TimeLeftLabel,
+            FishExplanation, PictureFit.Box,
+        ];
+
+    private const string TimeLeftLabelName = "TimeGaugeText (TMP)";
 
     /// <remarks>Prefab minimum of profile text is 1 pt; 18 pt is the minimum of the other boxes.</remarks>
     private const float ProfileMinSize = 18f;
 
     /// <remarks>Prefab minimum (18 pt) is above prefab size (15 pt); 11 pt keeps two short words readable.</remarks>
     private const float MouseControlMinSize = 11f;
+
+    /// <remarks>Same floor as the other boxes.</remarks>
+    private const float FishExplanationMinSize = 18f;
 
     private const string IngredientsTitleName = "UseItemTitle";
 
@@ -99,6 +116,15 @@ internal static class Boxes
         return _ingredientsTitle;
     }
 
+    private static void FitFishExplanation(FishPocketBookItem item)
+    {
+        TMP_Text text = item.explanationText;
+        if (text != null)
+        {
+            FishExplanation.Apply(text, () => LineFit.FitHeight(text, FishExplanationMinSize), () => LineFit.Restore(text));
+        }
+    }
+
     /// <remarks>Postfixes: translators that replace text in text setter have run when fill method returns.</remarks>
     internal static class Hooks
     {
@@ -128,6 +154,14 @@ internal static class Boxes
         [HarmonyPostfix]
         [HarmonyPatch(typeof(CookingRecipeText), nameof(CookingRecipeText.ChangeNameText))]
         private static void AfterRecipeTileName(CookingRecipeText __instance) => RecipeTile.Apply(__instance);
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(FishPocketBook), "firstPageFish")]
+        private static void AfterFishBookFirstPage(FishPocketBookItem item) => FitFishExplanation(item);
+
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(FishPocketBook), "FishPocketBookItemUpdate")]
+        private static void AfterFishBookItemUpdate(FishPocketBookItem item) => FitFishExplanation(item);
 
         [HarmonyPostfix]
         [HarmonyPatch(typeof(EditUIStatus), nameof(EditUIStatus.Initialization))]
@@ -163,6 +197,28 @@ internal static class Boxes
                         {
                             MouseControlText.Apply(text, () => LineFit.Fit(text, 2, MouseControlMinSize), () => LineFit.Restore(text));
                         }
+                    }
+                }
+            });
+        }
+
+        /// <remarks>Static prefab label, no fill method; panel enable is the first point where it exists.</remarks>
+        [HarmonyPostfix]
+        [HarmonyPatch(typeof(ClockPanelController), "OnEnable")]
+        private static void AfterClockPanelEnable(ClockPanelController __instance)
+        {
+            if (Plugin.Guard.IsOff(TimeLeftLabel.Feature))
+            {
+                return;
+            }
+
+            Plugin.Guard.Run(TimeLeftLabel.Feature, () =>
+            {
+                foreach (TMP_Text text in __instance.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    if (text.name == TimeLeftLabelName)
+                    {
+                        TimeLeftLabel.Apply(text, () => Widen.ToRight(text), () => Widen.Restore(text));
                     }
                 }
             });
