@@ -32,12 +32,6 @@ public class Plugin : BaseUnityPlugin
         var settings = new SettingList(Config);
         _harmony = new Harmony(Guid);
 
-        Guard.Start(DayEndStall.Feature, () =>
-        {
-            DayEndStall.Bind(settings);
-            _harmony.PatchAll(typeof(DayEndStall.Hooks));
-        });
-
         Guard.Start(RomanceSkillGrowth.Feature, () =>
         {
             RomanceSkillGrowth.Bind(settings);
