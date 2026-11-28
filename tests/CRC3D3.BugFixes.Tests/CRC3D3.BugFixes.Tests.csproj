@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../src/CRC3D3.BugFixes/SkillGrowthRule.cs" Link="Tested/SkillGrowthRule.cs" />
+  </ItemGroup>
+</Project>

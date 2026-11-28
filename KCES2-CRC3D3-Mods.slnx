@@ -39,6 +39,7 @@
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />
+    <Project Path="tests/CRC3D3.BugFixes.Tests/CRC3D3.BugFixes.Tests.csproj" />
     <Project Path="tests/CRC3D3.CustomScripts.Tests/CRC3D3.CustomScripts.Tests.csproj" />
     <Project Path="tests/CRC3D3.DebugTools.Tests/CRC3D3.DebugTools.Tests.csproj" />
     <Project Path="tests/CRC3D3.EscMenu.Tests/CRC3D3.EscMenu.Tests.csproj" />
