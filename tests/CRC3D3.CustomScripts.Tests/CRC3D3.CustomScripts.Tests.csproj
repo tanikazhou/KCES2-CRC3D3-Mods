@@ -1,5 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <ItemGroup>
     <Compile Include="../../src/CRC3D3.CustomScripts/Index/*.cs" Link="Tested/Index/%(Filename)%(Extension)" />
+    <Compile Include="../../src/CRC3D3.CustomScripts/Patching/*.cs" Link="Tested/Patching/%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>
