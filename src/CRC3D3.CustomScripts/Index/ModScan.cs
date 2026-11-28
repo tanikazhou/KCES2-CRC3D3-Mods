@@ -4,6 +4,7 @@ namespace CRC3D3.CustomScripts.Index;
 /// <remarks>
 /// Each folder directly below root is one mod; folder name is mod id. Only top level of each mod folder counts.
 /// Key in more than one file -> conflict, none served. Empty or too large script blocks its key, so CRC3D3 file serves.
+/// Plain <c>.patch</c> files of mod folders go to <see cref="ModSnapshot.Patches"/>.
 /// </remarks>
 internal static class ModScan
 {
@@ -27,6 +28,7 @@ internal static class ModScan
 
         var byKey = new Dictionary<string, List<ScriptEntry>>(StringComparer.OrdinalIgnoreCase);
         var blocked = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var patches = new List<ScriptEntry>();
         string[] mods = Sorted(Directory.GetDirectories(root));
 
         foreach (string dir in mods)
@@ -36,6 +38,13 @@ internal static class ModScan
             {
                 string name = ScriptKey.LastSegment(file);
                 string relativePath = modId + "/" + name;
+                if (ScriptKey.IsPlainName(name) && ScriptKey.IsPatch(name))
+                {
+                    var info = new FileInfo(file);
+                    patches.Add(new ScriptEntry(name, modId, file, info.Length, info.LastWriteTimeUtc));
+                    continue;
+                }
+
                 IgnoreReason? reason = Check(name, file, out long length, out DateTime lastWriteUtc);
                 if (reason != null)
                 {
@@ -77,7 +86,7 @@ internal static class ModScan
             }
         }
 
-        return new ModSnapshot(mods.Length, served, conflicts, ignored);
+        return new ModSnapshot(mods.Length, served, conflicts, ignored, patches);
     }
 
     /// <summary>Checks file of mod folder.</summary>

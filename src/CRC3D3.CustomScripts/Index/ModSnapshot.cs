@@ -7,12 +7,14 @@ internal sealed class ModSnapshot
         int modCount,
         IReadOnlyDictionary<string, ScriptEntry> served,
         IReadOnlyDictionary<string, IReadOnlyList<string>> conflicts,
-        IReadOnlyList<IgnoredFile> ignored)
+        IReadOnlyList<IgnoredFile> ignored,
+        IReadOnlyList<ScriptEntry> patches)
     {
         ModCount = modCount;
         Served = served;
         Conflicts = conflicts;
         Ignored = ignored;
+        Patches = patches;
     }
 
     /// <summary>Snapshot without mod folders.</summary>
@@ -20,6 +22,7 @@ internal sealed class ModSnapshot
         0,
         new Dictionary<string, ScriptEntry>(StringComparer.OrdinalIgnoreCase),
         new Dictionary<string, IReadOnlyList<string>>(StringComparer.OrdinalIgnoreCase),
+        [],
         []);
 
     internal int ModCount { get; }
@@ -34,12 +37,15 @@ internal sealed class ModSnapshot
     /// <summary>Files not served, in scan order.</summary>
     internal IReadOnlyList<IgnoredFile> Ignored { get; }
 
-    /// <summary>Determines whether other snapshot has same mods, files, conflicts and ignored files.</summary>
-    /// <remarks>File size and write time count, so edit of served file is change.</remarks>
+    /// <summary>Patch files, in mod then file name order (ordinal).</summary>
+    internal IReadOnlyList<ScriptEntry> Patches { get; }
+
+    /// <summary>Determines whether other snapshot has same mods, files, conflicts, ignored files and patches.</summary>
+    /// <remarks>File size and write time count, so edit of served file or patch is change.</remarks>
     internal bool SameAs(ModSnapshot other)
     {
         if (other == null || other.ModCount != ModCount || other.Served.Count != Served.Count ||
-            other.Conflicts.Count != Conflicts.Count || other.Ignored.Count != Ignored.Count)
+            other.Conflicts.Count != Conflicts.Count || other.Ignored.Count != Ignored.Count || other.Patches.Count != Patches.Count)
         {
             return false;
         }
@@ -64,6 +70,14 @@ internal sealed class ModSnapshot
         {
             if (Ignored[i].Reason != other.Ignored[i].Reason ||
                 !string.Equals(Ignored[i].RelativePath, other.Ignored[i].RelativePath, StringComparison.Ordinal))
+            {
+                return false;
+            }
+        }
+
+        for (int i = 0; i < Patches.Count; i++)
+        {
+            if (!Patches[i].SameFile(other.Patches[i]))
             {
                 return false;
             }

@@ -10,6 +10,9 @@ internal static class ScriptKey
     /// <summary>Extension of served files.</summary>
     internal const string Extension = ".ks";
 
+    /// <summary>Extension of patch files.</summary>
+    internal const string PatchExtension = ".patch";
+
     private static readonly char[] _separators = ['\\', '/'];
 
     /// <summary>Determines whether name holds no folder and no character that Windows refuses.</summary>
@@ -29,6 +32,9 @@ internal static class ScriptKey
 
     /// <summary>Determines whether name ends in script extension.</summary>
     internal static bool IsScript(string name) => name.EndsWith(Extension, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>Determines whether name ends in patch extension.</summary>
+    internal static bool IsPatch(string name) => name.EndsWith(PatchExtension, StringComparison.OrdinalIgnoreCase);
 
     /// <summary>Gets script key of requested path.</summary>
     /// <returns>File name without folders, or <see langword="null"/> when request is no plain script name.</returns>

@@ -96,5 +96,26 @@ public class ModScanTests : TempRoot
     }
 
     [Fact]
+    public void Scan_PatchFile_InPatchesNotIgnored()
+    {
+        Write("B/z.patch", "z");
+        Write("A/fix.PATCH", "p");
+        ModSnapshot s = ModScan.Scan(Root);
+        s.Patches.Select(static p => p.ModId + "/" + p.Key).Should().Equal("A/fix.PATCH", "B/z.patch");
+        s.Ignored.Should().BeEmpty();
+        s.Served.Should().BeEmpty();
+    }
+
+    [Fact]
+    public void SameAs_PatchEdited_False()
+    {
+        string path = Write("A/fix.patch", "p");
+        ModSnapshot first = ModScan.Scan(Root);
+        ModScan.Scan(Root).SameAs(first).Should().BeTrue();
+        File.WriteAllText(path, "pp");
+        ModScan.Scan(Root).SameAs(first).Should().BeFalse();
+    }
+
+    [Fact]
     public void SameAs_Null_False() => ModSnapshot.Empty.SameAs(null).Should().BeFalse();
 }
