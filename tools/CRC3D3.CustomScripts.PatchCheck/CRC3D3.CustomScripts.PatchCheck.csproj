@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="../../src/CRC3D3.CustomScripts/Index/*.cs" Link="Linked/Index/%(Filename)%(Extension)" />
+    <Compile Include="../../src/CRC3D3.CustomScripts/Patching/*.cs" Link="Linked/Patching/%(Filename)%(Extension)" />
+  </ItemGroup>
+  <Target Name="LinkedFilesAnalyzerConfig" BeforeTargets="CoreCompile">
+    <ItemGroup>
+      <_LinkedFile Include="@(Compile->'%(FullPath)'->Replace('\', '/'))" Condition="!$([System.String]::Copy('%(Compile.FullPath)').StartsWith('$(MSBuildProjectDirectory)'))" />
+    </ItemGroup>
+    <PropertyGroup>
+      <_LinkedFilesConfig>$(IntermediateOutputPath)LinkedFiles.globalconfig</_LinkedFilesConfig>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(_LinkedFilesConfig)" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="is_global = true;@(_LinkedFile->'[%(Identity)]%0Adotnet_diagnostic.IDE0056.severity = none%0Adotnet_diagnostic.IDE0057.severity = none%0Adotnet_diagnostic.CS1574.severity = none')" />
+    <ItemGroup>
+      <EditorConfigFiles Include="$(_LinkedFilesConfig)" />
+    </ItemGroup>
+  </Target>
+</Project>

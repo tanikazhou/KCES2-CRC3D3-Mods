@@ -37,6 +37,9 @@
     <Project Path="src/KCES2.Fusebox.Check/KCES2.Fusebox.Check.csproj" />
     <Project Path="src/KCES2.SkipIntro/KCES2.SkipIntro.csproj" />
   </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/CRC3D3.CustomScripts.PatchCheck/CRC3D3.CustomScripts.PatchCheck.csproj" />
+  </Folder>
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />
     <Project Path="tests/CRC3D3.BugFixes.Tests/CRC3D3.BugFixes.Tests.csproj" />
