@@ -4,10 +4,10 @@ BepInEx 5 plugins for KCES2 and CRC3D3.
 
 ## Supported games
 
-- CRC3D3 third trial (try3), with its 2026.11.15 rebuild.
-- KCES2 trial that comes with the CRC3D3 third trial (folder `kces2_try`).
+- CRC3D3 1.1.1.
+- KCES2 1.36.5.
 
-The second trial (try2) is no longer supported. The retail release is not supported yet.
+Only the latest version is supported. The trials are no longer supported.
 
 At time of writing, CRC3D3.KCES2LoaderFix also works on COM3D2.5 (which loads KCES1) because of how trivial it is.
 
@@ -21,17 +21,25 @@ At time of writing, CRC3D3.KCES2LoaderFix also works on COM3D2.5 (which loads KC
 
 | Plugin                                                       | Effect                                                                              |
 |--------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [CRC3D3.CustomScripts](src/CRC3D3.CustomScripts/README.md)   | Loads `.ks` script files from mod folders: replaces game scripts or adds new ones.  |
+| [CRC3D3.BugFixes](src/CRC3D3.BugFixes/README.md)             | Fixes CRC3D3 bugs, one setting per fix.                                             |
+| [CRC3D3.CustomScripts](src/CRC3D3.CustomScripts/README.md)   | Loads `.ks` script files and script patches from mod folders.                       |
 | [CRC3D3.DebugTools](src/CRC3D3.DebugTools/README.md)         | Shows a debug overlay with the field event points in range and their scripts.       |
 | [CRC3D3.EscMenu](src/CRC3D3.EscMenu/README.md)               | Adds the Esc menu rows that other plugins declare, with shared groups.              |
 | [CRC3D3.KCES2LoaderFix](src/CRC3D3.KCES2LoaderFix/README.md) | Fixes KCES2 started from CRC3D3 (Edit buttons) loading without its BepInEx plugins. |
 | [CRC3D3.KeyHints](src/CRC3D3.KeyHints/README.md)             | Shows key hints at the bottom right for keys that other plugins declare.            |
-| [CRC3D3.UiSkin](src/CRC3D3.UiSkin/README.md)                 | Changes the frames and panels of the game UI with skin packs from BepInEx/UiSkins.  |
+| [CRC3D3.TextFit](src/CRC3D3.TextFit/README.md)               | Fits text that is longer than its text box, for example translated text.            |
+
+## Developer projects
+
+| Project                                                      | Use                                                                                 |
+|--------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| [KCES2.Fusebox](src/KCES2.Fusebox/README.md)                 | Shared source code for the plugins of this repo. Not a plugin.                      |
+| `tools/CRC3D3.CustomScripts.PatchCheck`                      | Checks the script patches of a mod folder against a CRC3D3 script extract.          |
 
 ## Install
 
 1. Install BepInEx 5 (x64) in the CRC3D3 folder, the folder with `CRC 3D 3.exe`. The plugins are tested with BepInEx 5.4.23.5.
-2. For the plugins in KCES2, also install BepInEx 5 (x64) in the KCES2 folder (`kces2_try`).
+2. For the plugins in KCES2, also install BepInEx 5 (x64) in the KCES2 folder, the folder with `CR EditSystem.exe`.
 3. Build the plugins. See [BUILD.md](BUILD.md).
 4. Copy each plugin DLL to `BepInEx/plugins/<plugin name>/` in the folder of the program that the plugin is for.
 

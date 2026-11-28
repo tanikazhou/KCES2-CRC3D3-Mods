@@ -5,7 +5,7 @@ The build works on Windows and on Linux. It needs no Mono and no Visual Studio.
 ## Prerequisites
 
 - .NET SDK 10. The plugins target .NET Framework 4.8 through reference packages, and the tests target .NET 10.
-- The CRC3D3 third trial and its KCES2 trial. The plugin projects reference the game DLLs in `CRC 3D 3_Data/Managed` and `CR EditSystem_Data/Managed`.
+- CRC3D3 and KCES2, in the versions of [README.md](README.md). The plugin projects reference the game DLLs in `CRC 3D 3_Data/Managed` and `CR EditSystem_Data/Managed`.
 - Access to nuget.org and to the BepInEx feed (nuget.bepinex.dev). `nuget.config` names both.
 
 ## Local paths
