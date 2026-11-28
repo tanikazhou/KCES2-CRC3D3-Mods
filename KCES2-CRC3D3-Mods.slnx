@@ -25,6 +25,7 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/CRC3D3.BugFixes/CRC3D3.BugFixes.csproj" />
     <Project Path="src/CRC3D3.CustomScripts/CRC3D3.CustomScripts.csproj" />
     <Project Path="src/CRC3D3.DebugTools/CRC3D3.DebugTools.csproj" />
     <Project Path="src/CRC3D3.EscMenu/CRC3D3.EscMenu.csproj" />
