@@ -4,7 +4,7 @@ BepInEx 5 plugins for KCES2 and CRC3D3.
 
 ## Supported games
 
-- CRC3D3 1.1.1.
+- CRC3D3 1.2.1.
 - KCES2 1.36.5.
 
 Only the latest version is supported. The trials are no longer supported.
@@ -21,7 +21,6 @@ At time of writing, CRC3D3.KCES2LoaderFix also works on COM3D2.5 (which loads KC
 
 | Plugin                                                       | Effect                                                                              |
 |--------------------------------------------------------------|-------------------------------------------------------------------------------------|
-| [CRC3D3.BugFixes](src/CRC3D3.BugFixes/README.md)             | Fixes CRC3D3 bugs, one setting per fix.                                             |
 | [CRC3D3.CustomScripts](src/CRC3D3.CustomScripts/README.md)   | Loads `.ks` script files and script patches from mod folders.                       |
 | [CRC3D3.DebugTools](src/CRC3D3.DebugTools/README.md)         | Shows a debug overlay with the field event points in range and their scripts.       |
 | [CRC3D3.EscMenu](src/CRC3D3.EscMenu/README.md)               | Adds the Esc menu rows that other plugins declare, with shared groups.              |
