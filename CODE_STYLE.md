@@ -34,7 +34,7 @@ The comments are in English only. If a Japanese text inside a comment is data, i
    - Public members keep a summary (CS1591). If the summary of a private or internal member only repeats the name, the doc comment goes.
 7. `<param>` and `<returns>`: if they give a fact that the name and type do not give, they stay (units, range, meaning of null or 0, side effects). Else they go. If one parameter of a method has a tag, all its parameters get one (CS1573), with the shortest text for the others.
 8. No section dividers (`// ---- Name.`) between members. The member order (SA1201-SA1204) groups by kind and access, so a divider no longer matches the members after it. Files and folders group by feature.
-9. Grammar. Docs, READMEs and commit messages follow Simplified Technical English (ASD-STE100). Code comments follow the rules above instead, and keep these STE rules: active voice where there is a verb, simple tenses, no filler words (for example crucial, robust, seamless, leverage), ASCII characters only (no em-dash, arrow, smart quote, ellipsis character).
+9. Grammar. Docs, READMEs and commit messages follow Simplified Technical English (ASD-STE100). A commit message is one line in the Conventional Commits 1.0.0 format (`type(scope): description`, `!` before the colon for a breaking change), in the imperative mood, 100 characters at most, with no body. Code comments follow the rules above instead, and keep these STE rules: active voice where there is a verb, simple tenses, no filler words (for example crucial, robust, seamless, leverage), ASCII characters only (no em-dash, arrow, smart quote, ellipsis character).
 
 Example:
 
@@ -182,7 +182,7 @@ The build finds code that nothing uses (IDE0005, IDE0059, CS0169). It does not f
    - a production call site that needs it
    - a test that fails without it and checks behavior that a production call site uses. A test that checks only the part itself (its value or its return value) is no reason.
    - checked behavior of a program, library or tool that the code depends on. Examples are KCES2, CRC3D3, Unity and its Mono runtime, BepInEx, HarmonyX, Doorstop and the .NET SDK. The check is in its code, source, docs or a test.
-   - a decision of the repo owner, recorded in a commit message.
+   - a recorded decision. The `<remarks>` of the part or the plugin README states its effect as a fact (Comments rule 4).
 
    If nothing breaks without a part, remove the part.
 2. Least invasive mechanism. Use the first step that does the job:
@@ -195,7 +195,7 @@ The build finds code that nothing uses (IDE0005, IDE0059, CS0169). It does not f
    7. transpiler
    8. native call (`DllImport`)
 
-   For step 4 and below, a `<remarks>` sentence tells why the step above does not do the job. The sentence states a fact about the code (Comments rule 4). If the code can point to the source of the fact, the sentence names it: a `cref` to the KCES2 or CRC3D3 member, the runtime method or the test. Probe results, dates and decisions go into the commit message (Comments rule 3).
+   For step 4 and below, a `<remarks>` sentence tells why the step above does not do the job. The sentence states a fact about the code (Comments rule 4). If the code can point to the source of the fact, the sentence names it: a `cref` to the KCES2 or CRC3D3 member, the runtime method or the test. Probe results and dates stay out of the code and the commit message (Comments rule 3).
 3. Dirty code. These kinds need the reason of rule 2. Without it, they go:
    - a native call where the managed API does the same in this runtime (on Windows, Unity Mono's `Environment.SetEnvironmentVariable` calls `SetEnvironmentVariableW` itself)
    - a patch on a .NET or Unity method where a KCES2 or CRC3D3 method or a one-time action does the job
@@ -204,7 +204,7 @@ The build finds code that nothing uses (IDE0005, IDE0059, CS0169). It does not f
    - a log field, counter or probe that outlives its investigation. A log line that proves that a feature ran or had its effect is no probe, and it stays.
    - code "in case", without a known scenario
    - reflection on a private member where a public member does the job.
-4. Cause before code. A fix rests on a checked cause, or on a test that tells the possible causes apart. A passing test proves the fix, not the explanation. If a cause is not checked, the `<remarks>` says "probably", and the commit message tells what is not checked.
+4. Cause before code. A fix rests on a checked cause, or on a test that tells the possible causes apart. A passing test proves the fix, not the explanation. If a cause is not checked, the `<remarks>` says "probably" and names what is not checked.
 5. Change of cause or design. List each part of the feature with its reason, and show the list with the change. Propose to remove each part whose reason is gone. Remove the parts that the repo owner approves.
 
 ## Unity pitfalls
