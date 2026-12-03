@@ -4,7 +4,7 @@ BepInEx 5 plugins for KCES2 and CRC3D3.
 
 ## Supported games
 
-- CRC3D3 1.2.1.
+- CRC3D3 1.3.2.
 - KCES2 1.36.5.
 
 Only the latest version is supported. The trials are no longer supported.
@@ -21,11 +21,13 @@ At time of writing, CRC3D3.KCES2LoaderFix also works on COM3D2.5 (which loads KC
 
 | Plugin                                                       | Effect                                                                              |
 |--------------------------------------------------------------|-------------------------------------------------------------------------------------|
+| [CRC3D3.CheatWindow](src/CRC3D3.CheatWindow/README.md)       | Shows a window (F8) for money, time, cast values and items.                         |
 | [CRC3D3.CustomScripts](src/CRC3D3.CustomScripts/README.md)   | Loads `.ks` script files and script patches from mod folders.                       |
 | [CRC3D3.DebugTools](src/CRC3D3.DebugTools/README.md)         | Shows a debug overlay with the field event points in range and their scripts.       |
 | [CRC3D3.EscMenu](src/CRC3D3.EscMenu/README.md)               | Adds the Esc menu rows that other plugins declare, with shared groups.              |
 | [CRC3D3.KCES2LoaderFix](src/CRC3D3.KCES2LoaderFix/README.md) | Fixes KCES2 started from CRC3D3 (Edit buttons) loading without its BepInEx plugins. |
 | [CRC3D3.KeyHints](src/CRC3D3.KeyHints/README.md)             | Shows key hints at the bottom right for keys that other plugins declare.            |
+| [CRC3D3.RomanceCheats](src/CRC3D3.RomanceCheats/README.md)   | Adds a Time Left pause button and click-to-set bars to the romance play screen.     |
 | [CRC3D3.TextFit](src/CRC3D3.TextFit/README.md)               | Fits text that is longer than its text box, for example translated text.            |
 
 ## Developer projects

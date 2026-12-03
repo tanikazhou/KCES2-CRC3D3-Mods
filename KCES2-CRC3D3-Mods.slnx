@@ -25,11 +25,13 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/src/">
+    <Project Path="src/CRC3D3.CheatWindow/CRC3D3.CheatWindow.csproj" />
     <Project Path="src/CRC3D3.CustomScripts/CRC3D3.CustomScripts.csproj" />
     <Project Path="src/CRC3D3.DebugTools/CRC3D3.DebugTools.csproj" />
     <Project Path="src/CRC3D3.EscMenu/CRC3D3.EscMenu.csproj" />
     <Project Path="src/CRC3D3.KCES2LoaderFix/CRC3D3.KCES2LoaderFix.csproj" />
     <Project Path="src/CRC3D3.KeyHints/CRC3D3.KeyHints.csproj" />
+    <Project Path="src/CRC3D3.RomanceCheats/CRC3D3.RomanceCheats.csproj" />
     <Project Path="src/CRC3D3.TextFit/CRC3D3.TextFit.csproj" />
     <Project Path="src/KCES2.Fusebox/KCES2.Fusebox.shproj" />
     <Project Path="src/KCES2.Fusebox.Check/KCES2.Fusebox.Check.csproj" />
@@ -40,11 +42,13 @@
   </Folder>
   <Folder Name="/tests/">
     <File Path="tests/Directory.Build.props" />
+    <Project Path="tests/CRC3D3.CheatWindow.Tests/CRC3D3.CheatWindow.Tests.csproj" />
     <Project Path="tests/CRC3D3.CustomScripts.Tests/CRC3D3.CustomScripts.Tests.csproj" />
     <Project Path="tests/CRC3D3.DebugTools.Tests/CRC3D3.DebugTools.Tests.csproj" />
     <Project Path="tests/CRC3D3.EscMenu.Tests/CRC3D3.EscMenu.Tests.csproj" />
     <Project Path="tests/CRC3D3.KCES2LoaderFix.Tests/CRC3D3.KCES2LoaderFix.Tests.csproj" />
     <Project Path="tests/CRC3D3.KeyHints.Tests/CRC3D3.KeyHints.Tests.csproj" />
+    <Project Path="tests/CRC3D3.RomanceCheats.Tests/CRC3D3.RomanceCheats.Tests.csproj" />
     <Project Path="tests/KCES2.Fusebox.Tests/KCES2.Fusebox.Tests.csproj" />
   </Folder>
 </Solution>

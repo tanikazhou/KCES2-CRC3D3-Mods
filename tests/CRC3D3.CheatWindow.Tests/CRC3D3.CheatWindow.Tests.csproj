@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <Compile Include="../../src/CRC3D3.CheatWindow/Model/*.cs" Link="Tested/Model/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
